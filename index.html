@@ -1,918 +1,398 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EVIL - The Ultimate Pro Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>tailwind.config = { darkMode: "class" };</script>
-    <script>try{var _t=localStorage.getItem("theme");if(_t==="dark"||((!_t||_t==="system")&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark");}catch(e){}</script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio — Software Engineer & Builder</title>
+    <meta
+      name="description"
+      content="Personal portfolio showcasing bio, technical skills, and software engineering projects."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-    <style>
-        /* Custom Configuration and Base Styles */
-        html { scroll-behavior: smooth; }
-        body { font-family: 'Inter', sans-serif; transition: background-color 0.5s, color 0.5s; overflow-x: hidden; }
+    <!-- Navigation -->
+    <header class="site-header" id="site-header">
+      <div class="container nav-inner">
+        <a href="#top" class="brand" aria-label="Home">
+          <span class="brand-mark" id="nav-initials">AST</span>
+          <span class="brand-name" id="nav-name">Abhinav Singh Thakur</span>
+        </a>
 
-        /* Animation class to apply when element enters viewport */
-        .scroll-reveal { opacity: 0; transition: opacity 1s ease-out, transform 1s ease-out; transform: translateY(30px); }
-        .scroll-reveal.visible { opacity: 1; transform: translateY(0); }
+        <nav class="nav-links" id="nav-links" aria-label="Primary">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </nav>
 
-        /* Dark Mode Styles */
-        .dark body { background-color: #1a202c; color: #e2e8f0; }
-        .dark .card { background-color: #2d3748; border-color: #4a5568; }
-        .dark .section-title { color: #fff; }
-        .dark .code-output { background-color: #0d1117; } /* Dark background for code block */
-        
-        /* 3D Canvas Styling */
-        #hero-canvas {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 10;
-        }
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="btn btn-ghost btn-sm"
+            id="open-editor-btn"
+            title="Edit Bio & Add Projects"
+            hidden
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+            </svg>
+            <span>Customize</span>
+          </button>
 
-        /* Hero Content must be above the 3D canvas */
-        #home-content {
-            position: relative;
-            z-index: 20;
-            padding-top: 6rem;
-        }
+          <button
+            type="button"
+            class="icon-btn"
+            id="theme-toggle"
+            aria-label="Toggle color theme"
+            title="Toggle Dark / Light mode"
+          >
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
 
-        /* View Container for Multi-Page App */
-        .view-container {
-            min-height: calc(100vh - 4rem); /* Ensure content takes up most of the screen */
-        }
-
-        /* ===== Scroll animation layer (added) ===== */
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        .scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #6366f1, #ec4899, #f59e0b); pointer-events: none; }
-        .fx, .fx-title { opacity: 0; }
-        .fx.in { animation: fxUp .9s cubic-bezier(.16,1,.3,1) both; }
-        .fx-left.in { animation-name: fxLeft; }
-        .fx-right.in { animation-name: fxRight; }
-        .fx-flip.in { animation-name: fxFlip; animation-duration: 1.1s; }
-        .fx-title.in { animation: fxTitle 1.1s cubic-bezier(.16,1,.3,1) both; }
-        @keyframes fxUp { from { opacity: 0; translate: 0 50px; filter: blur(8px); } to { opacity: 1; translate: 0 0; filter: none; } }
-        @keyframes fxLeft { from { opacity: 0; translate: -90px 0; filter: blur(8px); } to { opacity: 1; translate: 0 0; filter: none; } }
-        @keyframes fxRight { from { opacity: 0; translate: 90px 0; filter: blur(8px); } to { opacity: 1; translate: 0 0; filter: none; } }
-        @keyframes fxFlip { from { opacity: 0; translate: 0 70px; rotate: 1 0 0 -32deg; } to { opacity: 1; translate: 0 0; rotate: 1 0 0 0deg; } }
-        @keyframes fxTitle { from { opacity: 0; clip-path: inset(0 100% 0 0); translate: 0 30px; letter-spacing: .2em; } to { opacity: 1; clip-path: inset(-20% -10% -20% -10%); translate: 0 0; letter-spacing: 0; } }
-        #portfolio .grid { perspective: 1400px; }
-        .card { position: relative; }
-        .card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(99,102,241,.22), transparent 60%); }
-        .card:hover::after { opacity: 1; }
-        .marq { background: #0b1020; overflow: hidden; padding: 2rem 0; display: grid; gap: .5rem; position: relative; z-index: 5; }
-        .marq-row { display: flex; width: max-content; white-space: nowrap; will-change: transform; }
-        .marq-row span { font-weight: 800; font-size: clamp(2.5rem, 8vw, 6rem); line-height: 1.1; padding-right: 2rem; color: transparent; -webkit-text-stroke: 1.5px rgba(165,180,252,.75); }
-        .marq-row:nth-child(2) span { -webkit-text-stroke-color: rgba(244,114,182,.75); }
-        @media (prefers-reduced-motion: reduce) {
-            .fx, .fx-title { opacity: 1 !important; animation: none !important; translate: none !important; rotate: none !important; clip-path: none !important; }
-            .scroll-reveal { opacity: 1; transform: none; transition: none; }
-        }
-
-        /* ===== Round 2 (added) ===== */
-        ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-        .theme-opt { width: 2rem; height: 2rem; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; color: #6b7280; transition: background .3s, color .3s; }
-        .dark .theme-opt { color: #9ca3af; }
-        .theme-opt[aria-checked="true"] { background: #6366f1; color: #fff; }
-        .theme-opt:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; }
-        .fx.done { opacity: 1; animation: none; }
-        .fx-title.done { opacity: 1; animation: none; clip-path: none; }
-        #home h1 span { background: linear-gradient(90deg, #818cf8, #f472b6, #fbbf24, #818cf8); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 6s linear infinite; }
-        @keyframes shine { to { background-position: 300% 0; } }
-        .orb { position: absolute; z-index: 5; border-radius: 50%; filter: blur(70px); opacity: .35; pointer-events: none; animation: drift 12s ease-in-out infinite alternate; }
-        @keyframes drift { to { transform: translate(40px, -30px) scale(1.15); } }
-        .statement span { opacity: .15; }
-        .meter i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #6366f1, #ec4899); transform: scaleX(0); transform-origin: left; transition: transform 1.5s cubic-bezier(.16,1,.3,1); }
-        .meter.in i { transform: scaleX(var(--w)); }
-        .tl { position: relative; padding-left: 2.5rem; }
-        .tl::before { content: ""; position: absolute; left: .55rem; top: 0; bottom: 0; width: 2px; background: rgba(148,163,184,.35); }
-        .tl-fill { position: absolute; left: .55rem; top: 0; bottom: 0; width: 2px; background: linear-gradient(#6366f1, #ec4899); transform-origin: top; transform: scaleY(0); }
-        .tl-step { position: relative; }
-        .tl-step + .tl-step { margin-top: 2.5rem; }
-        .tl-step::before { content: ""; position: absolute; left: -37px; top: .6rem; width: 14px; height: 14px; border-radius: 50%; background: #94a3b8; transition: background .4s, box-shadow .4s; }
-        .tl-step.lit::before { background: #6366f1; box-shadow: 0 0 0 6px rgba(99,102,241,.25), 0 0 18px #6366f1; }
-        @media (prefers-reduced-motion: reduce) {
-            .statement span { opacity: 1; } #statement { height: auto !important; } .meter i { transform: scaleX(var(--w)); transition: none; } .orb, #home h1 span { animation: none; } .tl-fill { transform: none; }
-        }
-    </style>
-</head>
-
-<body class="bg-gray-50 text-gray-700 antialiased">
-    <div class="scroll-progress" aria-hidden="true"></div>
-
-    <nav class="sticky top-0 z-50 bg-white dark:bg-gray-800 shadow-lg transition duration-500">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <div class="flex-shrink-0 font-extrabold text-2xl text-indigo-600 dark:text-indigo-400 cursor-pointer" onclick="showView('home-view')">
-                    &lt;EVIL /&gt;
-                </div>
-
-                <div class="hidden md:block">
-                    <div class="ml-10 flex items-baseline space-x-4">
-                        <a href="#" onclick="showView('home-view')" class="nav-link text-gray-700 dark:text-gray-300 px-3 py-2 rounded-md font-medium hover:text-indigo-600 dark:hover:text-indigo-400">Home</a>
-                        <a href="#" onclick="showView('blog-view')" class="nav-link text-gray-700 dark:text-gray-300 px-3 py-2 rounded-md font-medium hover:text-indigo-600 dark:hover:text-indigo-400">Blog/Updates</a>
-                        <a href="#contact" onclick="showView('home-view'); document.getElementById('contact').scrollIntoView({behavior: 'smooth'})" class="nav-link text-gray-700 dark:text-gray-300 px-3 py-2 rounded-md font-medium hover:text-indigo-600 dark:hover:text-indigo-400">Contact</a>
-                    </div>
-                </div>
-
-                <div class="flex items-center">
-                    <div id="theme-select" class="flex items-center rounded-full bg-gray-100 dark:bg-gray-700 p-1" role="radiogroup" aria-label="Color theme">
-                        <button type="button" class="theme-opt" data-theme="light" role="radio" aria-checked="false" aria-label="Light mode"><i class="fas fa-sun"></i></button>
-                        <button type="button" class="theme-opt" data-theme="system" role="radio" aria-checked="false" aria-label="Match system theme"><i class="fas fa-desktop"></i></button>
-                        <button type="button" class="theme-opt" data-theme="dark" role="radio" aria-checked="false" aria-label="Dark mode"><i class="fas fa-moon"></i></button>
-                    </div>
-                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-md text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 ml-3" aria-label="Open main menu">
-                        <i class="fas fa-bars text-xl"></i>
-                    </button>
-                </div>
-            </div>
+          <button
+            type="button"
+            class="icon-btn mobile-menu-btn"
+            id="mobile-menu-btn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="nav-links"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
         </div>
+      </div>
+    </header>
 
-        <div id="mobile-menu" class="hidden md:hidden">
-            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                <a href="#" onclick="showView('home-view')" class="block text-gray-700 dark:text-gray-300 hover:bg-indigo-50 dark:hover:bg-gray-700 px-3 py-2 rounded-md font-medium">Home</a>
-                <a href="#" onclick="showView('blog-view')" class="block text-gray-700 dark:text-gray-300 hover:bg-indigo-50 dark:hover:bg-gray-700 px-3 py-2 rounded-md font-medium">Blog/Updates</a>
-                <a href="#contact" onclick="showView('home-view'); document.getElementById('contact').scrollIntoView({behavior: 'smooth'})" class="block text-gray-700 dark:text-gray-300 hover:bg-indigo-50 dark:hover:bg-gray-700 px-3 py-2 rounded-md font-medium">Contact</a>
+    <main id="main-content">
+      <!-- Hero Section -->
+      <section class="hero section" id="top">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+        <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <div class="availability-pill" id="hero-availability">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>B.Tech CSE (AI &amp; ML) · Currently learning &amp; building</span>
             </div>
+
+            <h1 class="hero-title">
+              Hi, I'm <span class="gradient-text" id="hero-name">Abhinav Singh Thakur</span>.
+              <span class="hero-role" id="hero-role">AI/ML Student | Full-Stack Developer &amp; Cybersecurity Enthusiast</span>
+            </h1>
+
+            <p class="hero-tagline" id="hero-tagline">
+              A developer and security researcher building web applications, experimenting with local LLMs, and engineering practical software.
+            </p>
+
+            <div class="hero-cta">
+              <a href="#projects" class="btn btn-primary">
+                <span>Explore Projects</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </a>
+              <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+              <a href="#contact" class="btn btn-ghost" id="hero-resume-link">Resume</a>
+            </div>
+
+            <div class="hero-socials" id="hero-socials" aria-label="Social links"></div>
+          </div>
+
+          <aside class="hero-card" aria-label="Profile summary">
+            <div class="profile-avatar-wrap" id="profile-avatar-wrap">
+              <div class="profile-avatar-fallback" id="profile-avatar-fallback">AST</div>
+            </div>
+            <div class="hero-card-meta">
+              <div class="meta-row" id="hero-location-row" hidden>
+                <span class="meta-label">Location</span>
+                <span class="meta-value" id="hero-location"></span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">Focus</span>
+                <span class="meta-value" id="hero-focus">AI/ML, Full-Stack Web &amp; Security</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">Email</span>
+                <span class="meta-value mono" id="hero-email">singha70850@gmail.com</span>
+              </div>
+            </div>
+          </aside>
         </div>
-    </nav>
+      </section>
 
-    <div id="view-router">
-        
-        <section id="home-view" class="view-container">
-            <header id="home" class="relative overflow-hidden pt-24 pb-32 min-h-[50vh] bg-gray-900 dark:bg-gray-900 transition duration-500">
-                <canvas id="hero-canvas"></canvas>
-                <div class="orb" data-d=".25" style="left:6%;top:10%;width:22rem;height:22rem;background:#6366f1"></div>
-                <div class="orb" data-d="-.15" style="right:4%;top:30%;width:20rem;height:20rem;background:#ec4899"></div>
-                <div class="orb" data-d=".35" style="left:40%;bottom:-6rem;width:18rem;height:18rem;background:#f59e0b"></div>
-                <div id="home-content" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center animate-[fadeIn_1.5s_ease-out] text-white">
-                    <p class="text-xl font-medium text-indigo-400 mb-4">Hello, World!</p>
-                    <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6">
-                        I'm <span class="text-indigo-400">[EVIL]</span>
-                    </h1>
-                    <p id="typewriter-text" class="text-2xl font-light h-8"></p>
-                    <a href="#portfolio" class="mt-8 inline-flex items-center px-8 py-3 border border-transparent text-base font-medium rounded-full shadow-lg text-white bg-indigo-600 hover:bg-indigo-700 transition duration-300 transform hover:scale-105">
-                        View My Work <i class="fas fa-arrow-right ml-2"></i>
-                    </a>
-                </div>
-            </header>
+      <!-- About Section -->
+      <section class="section" id="about">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">01 / About Me</span>
+            <h2 class="section-title">Engineering with clarity and craft</h2>
+          </div>
 
-            <div class="marq" aria-hidden="true">
-                <div class="marq-row"><span>React &bull; Node.js &bull; MongoDB &bull; AWS &bull; Docker &bull; GraphQL &bull; PostgreSQL &bull;</span></div>
-                <div class="marq-row"><span>Clean UI/UX &bull; Testing &bull; Security &bull; Performance &bull; CI/CD &bull; Cloud &bull;</span></div>
+          <div class="about-grid">
+            <div class="about-text" id="about-paragraphs"></div>
+            <div class="about-stats" id="about-highlights"></div>
+          </div>
+
+          <div class="philosophy-grid" id="about-philosophy-vision"></div>
+
+          <div class="beyond-code-wrap" id="about-beyond-code"></div>
+        </div>
+      </section>
+
+      <!-- Skills Section -->
+      <section class="section section-alt" id="skills">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">02 / Technical Skills</span>
+            <h2 class="section-title">Tools &amp; technologies I work with</h2>
+          </div>
+
+          <div class="skills-grid" id="skills-grid"></div>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section class="section" id="projects">
+        <div class="container">
+          <div class="section-header projects-header">
+            <div>
+              <span class="section-eyebrow">03 / Selected Work</span>
+              <h2 class="section-title">Projects &amp; Open Source</h2>
             </div>
 
-            <main>
-                <section id="about" class="py-20 scroll-reveal">
-                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <h2 class="section-title text-4xl font-bold text-center text-gray-900 dark:text-white mb-12">About Me</h2>
-                        <div class="lg:flex lg:items-center lg:space-x-12">
-                            <div class="lg:w-1/3 p-6 card bg-white dark:bg-gray-800 rounded-xl shadow-2xl border border-indigo-100 dark:border-gray-700 mb-8 lg:mb-0 transform hover:shadow-indigo-500/20 transition duration-500">
-                                <div class="flex justify-center mb-6">
-                                    <div class="w-32 h-32 bg-indigo-100 dark:bg-indigo-900 rounded-full flex items-center justify-center text-4xl text-indigo-600 dark:text-indigo-400 border-4 border-indigo-300 dark:border-indigo-600">
-                                        <i class="fas fa-user-tie"></i>
-                                    </div>
-                                </div>
-                                <h3 class="text-center text-2xl font-semibold text-gray-900 dark:text-white">Professional Profile</h3>
-                                <ul class="mt-4 space-y-2 text-sm text-gray-500 dark:text-gray-400">
-                                    <li><i class="fas fa-check-circle text-indigo-500 mr-2"></i> Role: Full Stack Developer</li>
-                                    <li><i class="fas fa-check-circle text-indigo-500 mr-2"></i> Focus: Scalable Cloud Architecture</li>
-                                    <li><i class="fas fa-check-circle text-indigo-500 mr-2"></i> Experience: 5+ Years</li>
-                                </ul>
-                            </div>
-
-                            <div class="lg:w-2/3">
-                                <p id="about-description" class="text-lg leading-relaxed text-gray-600 dark:text-gray-300 mb-6">
-                                    I am a **results-driven software engineer** specializing in the MERN stack (MongoDB, Express, React, Node.js). My passion lies in translating complex business requirements into elegant, high-performance web applications. I thrive in environments that challenge me to explore new technologies and optimize for accessibility and speed.
-                                </p>
-                                <div class="grid grid-cols-2 gap-4 text-gray-600 dark:text-gray-400 font-medium mb-6">
-                                    <p><i class="fas fa-rocket text-indigo-500 mr-2"></i> Performance Optimization</p>
-                                    <p><i class="fas fa-flask text-indigo-500 mr-2"></i> Unit & Integration Testing</p>
-                                    <p><i class="fas fa-lock text-indigo-500 mr-2"></i> Security Best Practices</p>
-                                    <p><i class="fas fa-palette text-indigo-500 mr-2"></i> Clean UI/UX Design</p>
-                                </div>
-                                
-                                <div class="bg-indigo-50 dark:bg-gray-700 p-4 rounded-xl shadow-inner mt-8">
-                                    <h4 class="font-bold text-indigo-700 dark:text-indigo-300 mb-3 flex items-center">
-                                        <i class="fas fa-magic mr-2"></i> AI Career Assistant
-                                    </h4>
-                                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-3">
-                                        Generate a concise, attention-grabbing elevator pitch based on the description above.
-                                    </p>
-                                    <button id="generate-pitch-btn" 
-                                        class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-full text-white bg-indigo-600 hover:bg-indigo-700 transition duration-300 transform hover:scale-105 disabled:opacity-50">
-                                        ✨ Generate Elevator Pitch
-                                    </button>
-                                    <div id="pitch-output-area" class="mt-4 hidden p-3 bg-white dark:bg-gray-800 rounded-lg border-l-4 border-indigo-500">
-                                        <p id="loading-indicator" class="text-center text-gray-500 dark:text-gray-400 hidden">
-                                            <i class="fas fa-spinner fa-spin mr-2"></i> Generating pitch...
-                                        </p>
-                                        <p id="generated-pitch" class="text-gray-900 dark:text-gray-100 italic"></p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="statement" style="height:240vh">
-                    <div class="sticky flex items-center" style="top:4rem;height:calc(100vh - 4rem)">
-                        <div class="max-w-5xl mx-auto px-6">
-                            <p id="statement-text" class="statement text-3xl sm:text-5xl font-extrabold leading-tight text-gray-900 dark:text-white">I build software that scales, stays fast and feels good to use, from the database all the way to the button you click.</p>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="stats" class="py-16">
-                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
-                        <div class="card p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg"><b class="block text-4xl sm:text-5xl font-extrabold text-indigo-600 dark:text-indigo-400" data-to="5" data-suf="+">5+</b><span class="text-sm text-gray-500 dark:text-gray-400">Years of experience</span></div><div class="card p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg"><b class="block text-4xl sm:text-5xl font-extrabold text-indigo-600 dark:text-indigo-400" data-to="20" data-suf="+">20+</b><span class="text-sm text-gray-500 dark:text-gray-400">Projects shipped</span></div><div class="card p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg"><b class="block text-4xl sm:text-5xl font-extrabold text-indigo-600 dark:text-indigo-400" data-to="12" data-suf="+">12+</b><span class="text-sm text-gray-500 dark:text-gray-400">Technologies used</span></div><div class="card p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg"><b class="block text-4xl sm:text-5xl font-extrabold text-indigo-600 dark:text-indigo-400" data-to="30" data-suf="+">30+</b><span class="text-sm text-gray-500 dark:text-gray-400">Cloud deployments</span></div>
-                    </div>
-                </section>
-
-                <section id="skills" class="py-20 bg-gray-100 dark:bg-gray-800">
-                    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <h2 class="section-title text-4xl font-bold text-center text-gray-900 dark:text-white mb-12">Tech Stack</h2>
-                        <div class="grid gap-6"><div class="skill-row"><div class="flex justify-between mb-2 font-semibold text-gray-800 dark:text-gray-200"><span>React & Next.js</span><span data-to="92" data-suf="%">92%</span></div><div class="meter h-2 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden" style="--w:0.92"><i></i></div></div><div class="skill-row"><div class="flex justify-between mb-2 font-semibold text-gray-800 dark:text-gray-200"><span>Node.js & Express</span><span data-to="90" data-suf="%">90%</span></div><div class="meter h-2 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden" style="--w:0.9"><i></i></div></div><div class="skill-row"><div class="flex justify-between mb-2 font-semibold text-gray-800 dark:text-gray-200"><span>MongoDB & PostgreSQL</span><span data-to="85" data-suf="%">85%</span></div><div class="meter h-2 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden" style="--w:0.85"><i></i></div></div><div class="skill-row"><div class="flex justify-between mb-2 font-semibold text-gray-800 dark:text-gray-200"><span>AWS & GCP</span><span data-to="80" data-suf="%">80%</span></div><div class="meter h-2 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden" style="--w:0.8"><i></i></div></div><div class="skill-row"><div class="flex justify-between mb-2 font-semibold text-gray-800 dark:text-gray-200"><span>Docker & CI/CD</span><span data-to="82" data-suf="%">82%</span></div><div class="meter h-2 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden" style="--w:0.82"><i></i></div></div></div>
-                    </div>
-                </section>
-
-                <section id="experience" class="py-20">
-                    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <h2 class="section-title text-4xl font-bold text-center text-gray-900 dark:text-white mb-12">Experience</h2>
-                        <div class="tl"><div class="tl-fill"></div>
-                            <div class="tl-step"><div class="card p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg"><p class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">2024 - Present</p><h3 class="text-xl font-bold text-gray-900 dark:text-white">Senior Full Stack Developer</h3><p class="text-sm text-gray-500 dark:text-gray-400 mb-3">Your Company Name</p><ul class="list-disc pl-5 space-y-1 text-sm text-gray-600 dark:text-gray-300"><li>Build and maintain React front-ends and Node.js APIs</li><li>Design CI/CD pipelines and containerised services</li><li>Mentor developers and review code across the stack</li></ul></div></div>
-                            <div class="tl-step"><div class="card p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg"><p class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">2022 - 2024</p><h3 class="text-xl font-bold text-gray-900 dark:text-white">Full Stack Developer</h3><p class="text-sm text-gray-500 dark:text-gray-400 mb-3">Previous Company</p><ul class="list-disc pl-5 space-y-1 text-sm text-gray-600 dark:text-gray-300"><li>Shipped features end to end on the MERN stack</li><li>Improved performance and test coverage</li><li>Worked with product and design on clean UI/UX</li></ul></div></div>
-                            <div class="tl-step"><div class="card p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg"><p class="text-sm font-semibold text-indigo-600 dark:text-indigo-400">2020 - 2022</p><h3 class="text-xl font-bold text-gray-900 dark:text-white">Junior Developer / Freelance</h3><p class="text-sm text-gray-500 dark:text-gray-400 mb-3">Clients &amp; Side Projects</p><ul class="list-disc pl-5 space-y-1 text-sm text-gray-600 dark:text-gray-300"><li>Delivered websites and small web apps for clients</li><li>Learned cloud deployment, security and testing basics</li></ul></div></div>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="portfolio" class="py-20 bg-gray-100 dark:bg-gray-800 scroll-reveal">
-                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <h2 class="section-title text-4xl font-bold text-center text-gray-900 dark:text-white mb-12">Key Skills & Projects</h2>
-                        
-                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                            <div onclick="showProjectDetail(1)" class="card p-6 bg-white dark:bg-gray-700 rounded-xl shadow-lg border-t-4 border-indigo-500 transform hover:scale-[1.02] cursor-pointer transition duration-300">
-                                <i class="fab fa-react text-4xl text-indigo-500 mb-4"></i>
-                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">React E-Commerce Platform</h3>
-                                <p class="text-gray-600 dark:text-gray-300 text-sm">A full-stack commerce site featuring integrated payment gateways and real-time inventory.</p>
-                            </div>
-                            
-                            <div class="card p-6 bg-white dark:bg-gray-700 rounded-xl shadow-lg border-t-4 border-green-500 transform hover:scale-[1.02] transition duration-300">
-                                <i class="fas fa-server text-4xl text-green-500 mb-4"></i>
-                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Backend & APIs</h3>
-                                <p class="text-gray-600 dark:text-gray-300 text-sm">Node.js, Express, RESTful & GraphQL APIs, secure authentication flows (JWT/OAuth).</p>
-                            </div>
-
-                            <div class="card p-6 bg-white dark:bg-gray-700 rounded-xl shadow-lg border-t-4 border-yellow-500 transform hover:scale-[1.02] transition duration-300">
-                                <i class="fas fa-cloud text-4xl text-yellow-500 mb-4"></i>
-                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">Database & DevOps</h3>
-                                <p class="text-gray-600 dark:text-gray-300 text-sm">PostgreSQL, MongoDB, Docker, CI/CD pipelines, and cloud services (AWS/GCP).</p>
-                            </div>
-                        </div>
-
-                        <div class="mt-12 text-center">
-                            <a href="#" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-full text-indigo-600 dark:text-indigo-400 bg-white dark:bg-gray-700 hover:bg-indigo-50 dark:hover:bg-gray-600 shadow-lg transition duration-300">
-                                Explore Full Project Repository <i class="fab fa-github ml-2"></i>
-                            </a>
-                        </div>
-                    </div>
-                </section>
-
-                <section id="contact" class="py-20 scroll-reveal">
-                    <div class="max-w-xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                        <h2 class="section-title text-4xl font-bold text-center text-gray-900 dark:text-white mb-6">Let's Connect</h2>
-                        <p class="text-lg text-gray-600 dark:text-gray-300 mb-10">
-                            I am actively seeking new opportunities and collaborations. Reach out directly via email to discuss potential projects or roles.
-                        </p>
-
-                        <a href="mailto:singha70850@gmail.com" 
-                            class="w-full sm:w-auto inline-flex items-center justify-center mx-auto px-10 py-4 border border-transparent text-lg font-bold rounded-full text-white bg-red-600 hover:bg-red-700 shadow-2xl shadow-red-500/40 transition duration-300 transform hover:scale-105">
-                            <i class="fas fa-paper-plane mr-3"></i> 
-                            Email Me: singha70850@gmail.com
-                        </a>
-                    </div>
-                </section>
-            </main>
-        </section>
-
-        <section id="blog-view" class="view-container hidden py-20 bg-gray-50 dark:bg-gray-900">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 class="section-title text-4xl font-bold text-center text-gray-900 dark:text-white mb-12">Developer Blog & Updates</h2>
-                
-                <div class="card p-6 bg-white dark:bg-gray-800 rounded-xl shadow-xl mb-8 transform hover:shadow-indigo-500/20 transition duration-300">
-                    <h3 class="text-2xl font-semibold text-indigo-600 dark:text-indigo-400 mb-2">Mastering the MERN Stack in 2025</h3>
-                    <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">Posted on October 20, 2025 | Topic: Frontend</p>
-                    <p class="text-gray-700 dark:text-gray-300">A deep dive into how I use React Hooks and modern state management to build highly performant, server-side rendered applications with Next.js architecture.</p>
-                </div>
-
-                <div class="card p-6 bg-white dark:bg-gray-800 rounded-xl shadow-xl mb-8 transform hover:shadow-indigo-500/20 transition duration-300">
-                    <h3 class="text-2xl font-semibold text-indigo-600 dark:text-indigo-400 mb-2">The Power of Cloud Functions for Backendless Apps</h3>
-                    <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">Posted on September 15, 2025 | Topic: Cloud/DevOps</p>
-                    <p class="text-gray-700 dark:text-gray-300">Exploring serverless architecture with AWS Lambda and Google Cloud Functions to handle authentication and database interactions cheaply and scalably.</p>
-                </div>
+            <div class="projects-controls">
+              <div class="filter-bar" id="project-filters" role="tablist" aria-label="Filter projects by category"></div>
+              <button type="button" class="btn btn-secondary btn-sm" id="add-project-inline-btn" hidden>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                <span>Add Project</span>
+              </button>
             </div>
-        </section>
+          </div>
 
-        <section id="project-detail-view" class="view-container hidden py-20 bg-gray-100 dark:bg-gray-800">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <button onclick="showView('home-view')" class="mb-8 inline-flex items-center text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-200 transition duration-300">
-                    <i class="fas fa-arrow-left mr-2"></i> Back to Portfolio
-                </button>
+          <div class="projects-grid" id="projects-grid"></div>
+        </div>
+      </section>
 
-                <h2 id="project-title" class="text-4xl font-bold text-gray-900 dark:text-white mb-4">Project Title Here</h2>
-                <p class="text-lg text-gray-600 dark:text-gray-300 mb-8">A detailed look at the technology stack, challenges, and solutions for this specific project.</p>
+      <!-- Contact Section -->
+      <section class="section section-alt" id="contact">
+        <div class="container">
+          <div class="contact-card">
+            <span class="section-eyebrow">04 / Contact</span>
+            <h2 class="section-title">Let's build something great together</h2>
+            <p class="contact-subtitle">
+              Whether you have a project in mind, a role to discuss, or just want to connect, my inbox is always open.
+            </p>
+            <div class="contact-actions">
+              <a href="mailto:singha70850@gmail.com" class="btn btn-primary" id="contact-mailto">
+                <span>Send an Email</span>
+              </a>
+              <button type="button" class="btn btn-secondary" id="copy-email-btn">
+                <span>Copy Email Address</span>
+              </button>
+            </div>
+            <div class="contact-socials" id="contact-socials"></div>
+          </div>
+        </div>
+      </section>
+    </main>
 
-                <div class="bg-white dark:bg-gray-700 p-6 rounded-xl shadow-2xl">
-                    <h3 class="text-2xl font-bold text-indigo-700 dark:text-indigo-300 mb-4 flex items-center">
-                        <i class="fas fa-terminal mr-3"></i> AI Code Analyst (Gemini API)
-                    </h3>
-                    <p class="text-gray-600 dark:text-gray-300 mb-4">Paste any code snippet below (JS, Python, HTML, etc.). The AI will syntax-highlight it and provide a brief explanation of what the code does.</p>
-                    
-                    <textarea id="code-input" rows="8" placeholder="Paste your code snippet here..." 
-                              class="w-full p-4 font-mono rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100 focus:ring-indigo-500 focus:border-indigo-500 mb-4 text-sm"></textarea>
-                    
-                    <button id="analyze-code-btn" 
-                        class="inline-flex items-center px-6 py-2 border border-transparent text-base font-medium rounded-full text-white bg-green-600 hover:bg-green-700 transition duration-300 disabled:opacity-50">
-                        <i class="fas fa-microchip mr-2"></i> Analyze & Highlight Code
-                    </button>
-
-                    <div id="code-loading" class="mt-4 hidden text-center text-green-500">
-                        <i class="fas fa-spinner fa-spin mr-2"></i> Analyzing code...
-                    </div>
-                    
-                    <div id="code-output-container" class="mt-6 hidden p-4 code-output bg-gray-900 dark:bg-gray-900 rounded-lg shadow-inner">
-                        <p class="font-semibold text-green-400 mb-2">AI Explanation:</p>
-                        <p id="code-explanation" class="text-gray-300 text-sm mb-4 whitespace-pre-wrap"></p>
-                        
-                        <p class="font-semibold text-green-400 mb-2">Highlighted Code:</p>
-                        <pre class="overflow-x-auto text-xs"><code id="highlighted-code" class="whitespace-pre"></code></pre>
-                    </div>
-                </div>
-                </div>
-        </section>
-
-    </div>
-
-    <footer class="py-8 bg-gray-800 dark:bg-gray-900 text-center text-gray-400 text-sm">
-        <p>&copy; 2025 [EVIL]. Built with Tailwind CSS, Three.js, and Gemini API. All Rights Reserved.</p>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-copy">
+          &copy; <span id="footer-year"></span> <span id="footer-name">Abhinav Singh Thakur</span>. Built with clean HTML, CSS &amp; JS.
+        </p>
+        <div class="footer-links">
+          <a href="#top">Back to top</a>
+        </div>
+      </div>
     </footer>
 
-    <script>
-        // --- 0. Global Setup & Utilities ---
-        const API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=';
-        const MAX_RETRIES = 3;
-
-        async function fetchWithRetry(payload, attempt = 1) {
-            const apiKey = ""; 
-            const url = API_URL + apiKey;
-
-            try {
-                const response = await fetch(url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-
-                if (response.status === 429 && attempt < MAX_RETRIES) {
-                    const delay = Math.pow(2, attempt) * 1000;
-                    await new Promise(resolve => setTimeout(resolve, delay));
-                    return fetchWithRetry(payload, attempt + 1);
-                }
-
-                if (!response.ok) {
-                    throw new Error(`API request failed with status: ${response.status}`);
-                }
-
-                return response.json();
-
-            } catch (error) {
-                if (attempt < MAX_RETRIES) {
-                    const delay = Math.pow(2, attempt) * 1000;
-                    await new Promise(resolve => setTimeout(resolve, delay));
-                    return fetchWithRetry(payload, attempt + 1);
-                }
-                throw new Error("Gemini API call failed after multiple retries: " + error.message);
-            }
-        }
-
-        function extractTextFromResponse(response) {
-            return response.candidates?.[0]?.content?.parts?.[0]?.text || "Generation failed: Could not get a valid response.";
-        }
-
-        // --- 1. View Router ---
-        const views = ['home-view', 'blog-view', 'project-detail-view'];
-        function showView(viewId) {
-            views.forEach(id => {
-                document.getElementById(id).classList.add('hidden');
-            });
-            document.getElementById(viewId).classList.remove('hidden');
-
-            // Special logic to stop/start Three.js animation
-            if (viewId === 'home-view') {
-                if (window.animateThreeJs) {
-                    window.shouldAnimate = true;
-                    window.animateThreeJs();
-                }
-            } else {
-                window.shouldAnimate = false;
-            }
-
-            // Scroll to top of the new view
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-
-            // Close mobile menu if open
-            document.getElementById('mobile-menu').classList.add('hidden');
-        }
-
-        function showProjectDetail(projectId) {
-            // Placeholder logic to load project data
-            const projectData = {
-                1: "React E-Commerce Platform"
-            };
-            document.getElementById('project-title').textContent = projectData[projectId];
-            showView('project-detail-view');
-        }
-
-
-        // --- 2. Theme selector: Light / System / Dark ---
-        const themeMQ = window.matchMedia('(prefers-color-scheme: dark)');
-        const motionOff = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        function getThemePref() { try { return localStorage.getItem('theme') || 'system'; } catch (e) { return 'system'; } }
-        function applyTheme(pref) {
-            const dark = pref === 'dark' || (pref === 'system' && themeMQ.matches);
-            document.documentElement.classList.toggle('dark', dark);
-            document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
-            document.querySelectorAll('.theme-opt').forEach(b => b.setAttribute('aria-checked', String(b.dataset.theme === pref)));
-        }
-        function setTheme(pref, x, y) {
-            try { localStorage.setItem('theme', pref); } catch (e) { /* storage blocked */ }
-            if (!document.startViewTransition || motionOff) { applyTheme(pref); return; }
-            const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-            document.startViewTransition(() => applyTheme(pref)).ready.then(() => {
-                document.documentElement.animate(
-                    { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + r + 'px at ' + x + 'px ' + y + 'px)'] },
-                    { duration: 650, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' }
-                );
-            }).catch(() => {});
-        }
-        document.querySelectorAll('.theme-opt').forEach(b => b.addEventListener('click', (e) => {
-            const rc = b.getBoundingClientRect();
-            setTheme(b.dataset.theme, rc.left + rc.width / 2, rc.top + rc.height / 2);
-        }));
-        if (themeMQ.addEventListener) themeMQ.addEventListener('change', () => { if (getThemePref() === 'system') applyTheme('system'); });
-        applyTheme(getThemePref());
-
-
-        // --- 3. Typewriter Effect for Hero Text ---
-        function initializeTypewriter() {
-            const textToType = ["Full Stack Developer.", "A Creative Problem Solver.", "Building Dynamic Experiences."];
-            const typewriterElement = document.getElementById('typewriter-text');
-            let textIndex = 0;
-            let charIndex = 0;
-            let isDeleting = false;
-
-            function type() {
-                if (!typewriterElement) return; // Guard for view switching
-                const currentText = textToType[textIndex];
-                
-                if (isDeleting) {
-                    typewriterElement.textContent = currentText.substring(0, charIndex--);
-                } else {
-                    typewriterElement.textContent = currentText.substring(0, charIndex++);
-                }
-
-                let typeSpeed = 80;
-                if (isDeleting) typeSpeed /= 2; 
-
-                if (!isDeleting && charIndex === currentText.length + 1) {
-                    typeSpeed = 2000;
-                    isDeleting = true;
-                } else if (isDeleting && charIndex === 0) {
-                    isDeleting = false;
-                    textIndex = (textIndex + 1) % textToType.length;
-                    typeSpeed = 500;
-                }
-                setTimeout(type, typeSpeed);
-            }
-            setTimeout(type, 1000);
-        }
-
-
-        // --- 4. Scroll Reveal Animation (Intersection Observer API) ---
-        function setupScrollReveal() {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                        observer.unobserve(entry.target); 
-                    }
-                });
-            }, {
-                threshold: 0.1 
-            });
-
-            document.querySelectorAll('.scroll-reveal').forEach(section => {
-                observer.observe(section);
-            });
-        }
-
-        // --- 5. Three.js 3D Low-Poly Background Animation ---
-        function initializeThreeJs() {
-            const canvas = document.getElementById('hero-canvas');
-            if (!canvas) return;
-            
-            let scene, camera, renderer, geometry, material, particles, particleCount = 2000;
-            window.shouldAnimate = true;
-
-            function init() {
-                const width = canvas.clientWidth;
-                const height = canvas.clientHeight;
-
-                scene = new THREE.Scene();
-                camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
-                camera.position.z = 5;
-
-                renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true });
-                renderer.setSize(width, height, false);
-                renderer.setPixelRatio(window.devicePixelRatio);
-                
-                // Create particles
-                geometry = new THREE.BufferGeometry();
-                const positions = [];
-                const colors = [];
-                const color = new THREE.Color();
-                
-                for (let i = 0; i < particleCount; i++) {
-                    // Position randomly in a box
-                    positions.push(
-                        (Math.random() - 0.5) * 200, // x
-                        (Math.random() - 0.5) * 200, // y
-                        (Math.random() - 0.5) * 200  // z
-                    );
-                    
-                    // Assign subtle blue/purple color
-                    color.setHSL(0.6, 0.5, Math.random() * 0.5 + 0.5);
-                    colors.push(color.r, color.g, color.b);
-                }
-                
-                geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-                geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-
-                material = new THREE.PointsMaterial({
-                    size: 0.2,
-                    vertexColors: true,
-                    sizeAttenuation: true
-                });
-
-                particles = new THREE.Points(geometry, material);
-                scene.add(particles);
-
-                window.addEventListener('resize', onWindowResize, false);
-            }
-
-            function onWindowResize() {
-                const width = canvas.clientWidth;
-                const height = canvas.clientHeight;
-                camera.aspect = width / height;
-                camera.updateProjectionMatrix();
-                renderer.setSize(width, height, false);
-            }
-
-            function animate() {
-                if (!window.shouldAnimate) { running = false; return; } // Pause animation when view switches
-                requestAnimationFrame(animate);
-
-                // Simple rotation and movement
-                particles.rotation.x += 0.0001;
-                particles.rotation.y += 0.0002;
-                const k = window.heroScroll || 0, v = Math.min(window.scrollSpeed || 0, 80);
-                particles.rotation.z = k * 1.5;   // scroll twists the starfield
-                particles.position.y = k * 12;
-                particles.position.z += 0.005 + v * 0.01; // scroll speed warps it forward
-
-                // Reset position to create looping effect
-                if (particles.position.z > 5) {
-                    particles.position.z = -50;
-                }
-
-                renderer.render(scene, camera);
-            }
-
-            let running = false;
-            window.animateThreeJs = function () { if (running) return; running = true; animate(); }; // Expose for view switching (no duplicate loops)
-            
-            init();
-            window.animateThreeJs();
-        }
-
-        // --- 6. LLM Feature Logic: Code Analyst ---
-        document.getElementById('analyze-code-btn')?.addEventListener('click', analyzeCode);
-
-        async function analyzeCode() {
-            const codeInput = document.getElementById('code-input');
-            const btn = document.getElementById('analyze-code-btn');
-            const loading = document.getElementById('code-loading');
-            const outputContainer = document.getElementById('code-output-container');
-            const explanationOutput = document.getElementById('code-explanation');
-            const codeOutput = document.getElementById('highlighted-code');
-            const code = codeInput.value.trim();
-
-            if (!code) {
-                alert('Please paste a code snippet to analyze.'); // Using alert for simplicity in this utility context
-                return;
-            }
-
-            // 1. UI State: Start Loading
-            btn.disabled = true;
-            loading.classList.remove('hidden');
-            outputContainer.classList.add('hidden');
-            explanationOutput.textContent = '';
-            codeOutput.textContent = '';
-
-
-            // 2. Prepare Payload for Structured Output
-            const userQuery = `Analyze the following code snippet. Provide a brief explanation of what it does, and then return the original code, enclosed in a markdown code block (triple backticks). Do not add any extra text outside the JSON structure. Code:\n\n${code}`;
-            const systemPrompt = "You are an expert code analyst and syntax highlighter. You must always return a JSON object with two fields: 'explanation' (a brief summary of the code) and 'highlighted_code' (the original code wrapped in a markdown code block).";
-            
-            const payload = {
-                contents: [{ parts: [{ text: userQuery }] }],
-                systemInstruction: { parts: [{ text: systemPrompt }] },
-                generationConfig: {
-                    responseMimeType: "application/json",
-                    responseSchema: {
-                        type: "OBJECT",
-                        properties: {
-                            "explanation": { "type": "STRING", "description": "A brief summary of the code's function." },
-                            "highlighted_code": { "type": "STRING", "description": "The original code snippet wrapped in a markdown code block (e.g., ```javascript\\n...code...\\n```)." }
-                        },
-                        "propertyOrdering": ["explanation", "highlighted_code"]
-                    }
-                }
-            };
-
-            try {
-                // 3. Call Gemini API
-                const response = await fetchWithRetry(payload);
-                const jsonText = extractTextFromResponse(response);
-                const result = JSON.parse(jsonText);
-
-                // 4. Extract and Clean Output
-                explanationOutput.textContent = result.explanation;
-                
-                // Remove the markdown fences (```lang) to display raw code content
-                let rawCode = result.highlighted_code.replace(/```[a-z]*\n|```/g, '').trim();
-                codeOutput.textContent = rawCode; 
-
-                // 5. UI State: Display Result
-                outputContainer.classList.remove('hidden');
-
-            } catch (error) {
-                console.error("Error analyzing code:", error);
-                explanationOutput.textContent = "Error: Failed to analyze code. The input may be too long or the API request failed. Check the console for details.";
-                codeOutput.textContent = '';
-                outputContainer.classList.remove('hidden');
-            } finally {
-                // 6. UI State: Stop Loading
-                btn.disabled = false;
-                loading.classList.add('hidden');
-            }
-        }
-        
-        // --- 7. LLM Feature Logic: Elevator Pitch Generator ---
-        document.getElementById('generate-pitch-btn')?.addEventListener('click', generateElevatorPitch);
-
-        async function generateElevatorPitch() {
-            const btn = document.getElementById('generate-pitch-btn');
-            const aboutText = document.getElementById('about-description').textContent.trim();
-            const outputArea = document.getElementById('pitch-output-area');
-            const loadingIndicator = document.getElementById('loading-indicator');
-            const generatedPitch = document.getElementById('generated-pitch');
-
-            // 1. UI State: Start Loading
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Generating...';
-            outputArea.classList.remove('hidden');
-            loadingIndicator.classList.remove('hidden');
-            generatedPitch.textContent = '';
-
-
-            // 2. Prepare Payload
-            const userQuery = `Using the following professional profile description, write a compelling, 30-second elevator pitch (approximately 2-3 sentences long) that focuses on impact and skills:\n\n---\n${aboutText}`;
-            const systemPrompt = "You are a world-class professional copywriter and career coach. Your goal is to take a developer's long description and condense it into a sharp, energetic, and highly professional elevator pitch. Output ONLY the pitch.";
-
-            const payload = {
-                contents: [{ parts: [{ text: userQuery }] }],
-                systemInstruction: { parts: [{ text: systemPrompt }] },
-                generationConfig: { 
-                    temperature: 0.8,
-                    maxOutputTokens: 200 // Ensure the pitch stays concise
-                }
-            };
-
-            try {
-                // 3. Call Gemini API
-                const response = await fetchWithRetry(payload);
-                const pitch = extractTextFromResponse(response);
-                
-                // 4. UI State: Display Result
-                generatedPitch.textContent = pitch;
-
-            } catch (error) {
-                console.error("Error generating elevator pitch:", error);
-                generatedPitch.textContent = "Error: Failed to generate pitch. Please check the console for details.";
-            } finally {
-                // 5. UI State: Stop Loading
-                btn.disabled = false;
-                btn.innerHTML = '✨ Generate Elevator Pitch';
-                loadingIndicator.classList.add('hidden');
-            }
-        }
-
-
-        // --- 8. Scroll-driven animations (added) ---
-        document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
-            document.getElementById('mobile-menu').classList.toggle('hidden');
-        });
-
-        document.addEventListener('pointermove', (e) => {
-            const card = e.target.closest ? e.target.closest('.card') : null;
-            if (!card) return;
-            const r = card.getBoundingClientRect();
-            card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-            card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-        });
-
-        function initScrollFX() {
-            const $$ = (s) => Array.from(document.querySelectorAll(s));
-            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            const tag = (sel, cls, step) => $$(sel).forEach((el, i) => {
-                el.classList.add('fx', cls);
-                el.style.animationDelay = (i * step) + 'ms';
-            });
-            try {
-                $$('.section-title').forEach(el => el.classList.add('fx-title'));
-                tag('#about .card', 'fx-left', 0);
-                const right = document.getElementById('about-description');
-                if (right && right.parentElement) right.parentElement.classList.add('fx', 'fx-right');
-                tag('#about ul li', 'fx-up', 140);
-                tag('#about .grid p', 'fx-up', 120);
-                tag('#portfolio .grid .card', 'fx-flip', 160);
-                tag('#portfolio .mt-12', 'fx-up', 0);
-                tag('#contact p, #contact a', 'fx-up', 160);
-                tag('#blog-view .card', 'fx-up', 140);
-                tag('#stats .card', 'fx-up', 120);
-                tag('.skill-row', 'fx-up', 90);
-                tag('.tl-step', 'fx-up', 0);
-
-                const targets = $$('.fx, .fx-title, .meter, [data-to]');
-                const countUp = (el) => {
-                    const to = +el.dataset.to, suf = el.dataset.suf || '';
-                    if (reduce) { el.textContent = to.toLocaleString('en-US') + suf; return; }
-                    let s = null;
-                    const stepFn = (ts) => {
-                        if (s === null) s = ts;
-                        const k = Math.min(1, (ts - s) / 1600), e = 1 - Math.pow(1 - k, 3);
-                        el.textContent = Math.round(to * e).toLocaleString('en-US') + suf;
-                        if (k < 1) requestAnimationFrame(stepFn);
-                    };
-                    requestAnimationFrame(stepFn);
-                };
-                const reveal = (el) => { el.classList.add('in'); if (el.dataset.to) countUp(el); };
-                if (reduce || !('IntersectionObserver' in window)) {
-                    targets.forEach(reveal);
-                } else {
-                    const io = new IntersectionObserver((entries) => {
-                        entries.forEach(en => { if (en.isIntersecting) { reveal(en.target); io.unobserve(en.target); } });
-                    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
-                    targets.forEach(el => io.observe(el));
-                    $$('.fx, .fx-title').forEach(el => el.addEventListener('animationend', (ev) => { if (ev.target === el) el.classList.add('done'); }));
-                }
-                if (reduce) return;
-
-                const rows = $$('.marq-row');
-                rows.forEach(r => { const s = r.firstElementChild; if (s) r.innerHTML = s.outerHTML.repeat(4); });
-                let seg = [];
-                const measure = () => { seg = rows.map(r => r.scrollWidth / 4); };
-                window.addEventListener('resize', measure);
-                measure();
-
-                const bar = document.querySelector('.scroll-progress');
-                const content = document.getElementById('home-content');
-                const hero = document.getElementById('home');
-                const floaters = $$('#portfolio .card i, #about .card .rounded-full');
-                let lastY = window.scrollY, vel = 0, frame = 0;
-                const clamp01 = (v) => Math.min(1, Math.max(0, v));
-                const stmt = document.getElementById('statement');
-                const stp = document.getElementById('statement-text');
-                if (stp) stp.innerHTML = stp.textContent.trim().split(/\s+/).map(w => '<span>' + w + '</span>').join(' ');
-                const words = stp ? Array.from(stp.children) : [];
-                const orbs = $$('.orb');
-                const tl = document.querySelector('.tl'), tlFill = document.querySelector('.tl-fill'), steps = $$('.tl-step');
-                let px = -9999, py = -9999;
-                window.addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; });
-                const mags = $$('#home a[href="#portfolio"], #contact a[href^="mailto"]').map(el => ({ el, x: 0, y: 0 }));
-                const tilts = $$('#portfolio .grid .card').map(el => ({ el, tx: 0, ty: 0, cx: 0, cy: 0 }));
-                tilts.forEach(s => {
-                    s.el.addEventListener('pointermove', (e) => {
-                        const r = s.el.getBoundingClientRect();
-                        s.tx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-                        s.ty = ((e.clientY - r.top) / r.height - 0.5) * 2;
-                    });
-                    s.el.addEventListener('pointerleave', () => { s.tx = 0; s.ty = 0; });
-                });
-
-                function tick() {
-                    frame++;
-                    const y = window.scrollY, vh = window.innerHeight;
-                    const max = Math.max(1, document.documentElement.scrollHeight - vh);
-                    if (bar) bar.style.transform = 'scaleX(' + Math.min(1, y / max) + ')';
-
-                    vel += (Math.abs(y - lastY) - vel) * 0.12; lastY = y;
-                    window.scrollSpeed = vel;
-
-                    const hh = hero ? hero.offsetHeight : 0;
-                    const k = hh ? Math.min(1, y / hh) : 0;
-                    window.heroScroll = k;
-                    if (content && hh) {
-                        content.style.translate = '0 ' + (y * 0.35) + 'px';
-                        content.style.opacity = String(Math.max(0, 1 - k * 1.2));
-                        content.style.scale = String(1 + k * 0.12);
-                    }
-
-                    if (frame % 90 === 0) measure();
-                    rows.forEach((r, i) => {
-                        const s = seg[i]; if (!s) return;
-                        const o = (y * 0.6 + i * 140) % s;
-                        r.style.transform = 'translate3d(' + (i % 2 ? (o - s) : -o) + 'px,0,0)';
-                    });
-
-                    floaters.forEach(el => {
-                        const host = el.parentElement; if (!host) return;
-                        const r = host.getBoundingClientRect();
-                        if (!r.height) return;
-                        const c = (r.top + r.height / 2 - vh / 2) / vh;
-                        if (c < -1.2 || c > 1.2) return;
-                        el.style.translate = '0 ' + (c * -26) + 'px';
-                        el.style.rotate = (c * 16) + 'deg';
-                    });
-                    orbs.forEach(o => { o.style.translate = '0 ' + (y * Number(o.dataset.d || 0)) + 'px'; });
-
-                    if (stmt && words.length) {
-                        const r = stmt.getBoundingClientRect();
-                        if (r.height > 0) {
-                            const pr = clamp01((64 - r.top) / Math.max(1, r.height - vh + 64)), n = words.length;
-                            words.forEach((w, i) => { w.style.opacity = (0.15 + 0.85 * clamp01(pr * n * 1.15 - i)).toFixed(3); });
-                        }
-                    }
-
-                    if (tl && tlFill) {
-                        const r = tl.getBoundingClientRect();
-                        if (r.height > 0) {
-                            tlFill.style.transform = 'scaleY(' + clamp01((vh * 0.65 - r.top) / r.height) + ')';
-                            steps.forEach(s => s.classList.toggle('lit', s.getBoundingClientRect().top < vh * 0.65));
-                        }
-                    }
-
-                    mags.forEach(m => {
-                        const r = m.el.getBoundingClientRect();
-                        if (!r.width) return;
-                        const dx = px - (r.left + r.width / 2 - m.x), dy = py - (r.top + r.height / 2 - m.y);
-                        const near = Math.hypot(dx, dy) < Math.max(r.width, r.height) * 0.8;
-                        m.x += ((near ? dx * 0.3 : 0) - m.x) * 0.15;
-                        m.y += ((near ? dy * 0.3 : 0) - m.y) * 0.15;
-                        m.el.style.translate = (Math.abs(m.x) + Math.abs(m.y) < 0.05) ? 'none' : m.x + 'px ' + m.y + 'px';
-                    });
-
-                    tilts.forEach(s => {
-                        s.cx += (s.tx - s.cx) * 0.12; s.cy += (s.ty - s.cy) * 0.12;
-                        const a = Math.hypot(s.cx, s.cy) * 9;
-                        s.el.style.rotate = a > 0.02 ? (-s.cy) + ' ' + s.cx + ' 0 ' + a + 'deg' : 'none';
-                    });
-                    requestAnimationFrame(tick);
-                }
-                tick();
-            } catch (err) {
-                console.error('Scroll FX failed, showing content without animation:', err);
-                $$('.fx, .fx-title').forEach(el => el.classList.add('in'));
-            }
-        }
-
-        // --- Initialization ---
-        window.onload = function () {
-            initializeThreeJs();
-            initializeTypewriter();
-            setupScrollReveal();
-            initScrollFX();
-            showView('home-view'); // Ensure the home view is visible on load
-        }
-    </script>
-</body>
+    <!-- Portfolio & Project Editor Modal -->
+    <div class="modal-backdrop" id="editor-modal" hidden>
+      <div
+        class="modal-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="editor-modal-title"
+      >
+        <div class="modal-header">
+          <div>
+            <h2 id="editor-modal-title">Customize Portfolio &amp; Upload Projects</h2>
+            <p class="modal-subtitle">
+              Preview changes live in your browser, then export <code>portfolio-data.js</code> to publish on GitHub Pages or Vercel.
+            </p>
+          </div>
+          <button type="button" class="icon-btn" id="close-editor-btn" aria-label="Close editor">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="tab-projects" role="tab" aria-selected="true">
+            Add / Manage Projects
+          </button>
+          <button type="button" class="tab-btn" data-tab="tab-about" role="tab" aria-selected="false">
+            Edit Bio &amp; Profile
+          </button>
+          <button type="button" class="tab-btn" data-tab="tab-export" role="tab" aria-selected="false">
+            Publish / Export
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <!-- Tab 1: Projects -->
+          <div class="tab-panel active" id="tab-projects">
+            <form id="add-project-form" class="editor-form">
+              <h3 class="form-heading">Upload a New Project</h3>
+              <div class="form-grid">
+                <label class="field">
+                  <span>Project Title *</span>
+                  <input type="text" name="title" required placeholder="e.g. AI Code Reviewer" />
+                </label>
+                <label class="field">
+                  <span>Category *</span>
+                  <input type="text" name="category" required placeholder="e.g. Full-Stack, AI, Frontend" />
+                </label>
+                <label class="field">
+                  <span>Year</span>
+                  <input type="text" name="year" value="2026" placeholder="2026" />
+                </label>
+                <label class="field">
+                  <span>Tech Stack (comma-separated)</span>
+                  <input type="text" name="tech" placeholder="React, Node.js, PostgreSQL" />
+                </label>
+                <label class="field field-full">
+                  <span>GitHub Repository URL *</span>
+                  <input type="url" name="githubUrl" required placeholder="https://github.com/username/repo" />
+                </label>
+                <label class="field field-full">
+                  <span>Live Website URL</span>
+                  <input type="url" name="liveUrl" placeholder="https://my-project.vercel.app" />
+                </label>
+                <label class="field field-full">
+                  <span>Description *</span>
+                  <textarea name="description" rows="3" required placeholder="What does this project do and what problem does it solve?"></textarea>
+                </label>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-sm">Add Project to Portfolio</button>
+              </div>
+            </form>
+
+            <div class="existing-projects-wrap">
+              <h3 class="form-heading">Current Projects</h3>
+              <ul class="editor-project-list" id="editor-project-list"></ul>
+            </div>
+          </div>
+
+          <!-- Tab 2: Bio & Profile -->
+          <div class="tab-panel" id="tab-about" hidden>
+            <form id="edit-profile-form" class="editor-form">
+              <div class="form-grid">
+                <label class="field">
+                  <span>Full Name *</span>
+                  <input type="text" name="name" required />
+                </label>
+                <label class="field">
+                  <span>Role / Headline *</span>
+                  <input type="text" name="role" required />
+                </label>
+                <label class="field">
+                  <span>Location</span>
+                  <input type="text" name="location" />
+                </label>
+                <label class="field">
+                  <span>Email *</span>
+                  <input type="email" name="email" required />
+                </label>
+                <label class="field field-full">
+                  <span>Hero Tagline</span>
+                  <textarea name="tagline" rows="2"></textarea>
+                </label>
+                <label class="field field-full">
+                  <span>About Me (separate paragraphs with a blank line)</span>
+                  <textarea name="aboutText" rows="5"></textarea>
+                </label>
+                <label class="field field-full">
+                  <span>GitHub Profile URL</span>
+                  <input type="url" name="githubProfile" placeholder="https://github.com/yourusername" />
+                </label>
+                <label class="field field-full">
+                  <span>LinkedIn Profile URL</span>
+                  <input type="url" name="linkedinProfile" placeholder="https://linkedin.com/in/yourusername" />
+                </label>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-sm">Save Profile Changes</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Tab 3: Export -->
+          <div class="tab-panel" id="tab-export" hidden>
+            <div class="export-box">
+              <h3 class="form-heading">Save Permanently to Your Site</h3>
+              <p class="export-desc">
+                Edits made in this modal are saved in your browser's <code>localStorage</code> for instant preview.
+                To make them live for everyone on GitHub Pages or Vercel, download the updated <code>portfolio-data.js</code> file and replace <code>js/portfolio-data.js</code> in your repository.
+              </p>
+              <div class="export-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="download-config-btn">
+                  Download portfolio-data.js
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="copy-config-btn">
+                  Copy File Contents
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm danger-text" id="reset-data-btn">
+                  Reset to File Defaults
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="js/portfolio-data.js"></script>
+    <script src="js/app.js"></script>
+  </body>
 </html>
