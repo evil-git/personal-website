@@ -11,12 +11,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
+    <div class="grain-overlay" aria-hidden="true"></div>
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
@@ -94,9 +95,7 @@
     <main id="main-content">
       <!-- Hero Section -->
       <section class="hero section" id="top">
-        <div class="hero-glow" aria-hidden="true"></div>
-        <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
-        <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+        <div class="hero-grid-lines" aria-hidden="true"></div>
         <div class="container hero-grid">
           <div class="hero-content">
             <div class="availability-pill" id="hero-availability">
@@ -105,8 +104,8 @@
             </div>
 
             <h1 class="hero-title">
-              Hi, I'm <span class="gradient-text" id="hero-name">Abhinav Singh Thakur</span>.
-              <span class="hero-role" id="hero-role">AI/ML Student | Full-Stack Developer &amp; Cybersecurity Enthusiast</span>
+              Hi, I'm <span class="serif-accent" id="hero-name">Abhinav Singh Thakur</span>.
+              <span class="hero-role" id="hero-role" data-scramble>AI/ML Student | Full-Stack Developer &amp; Cybersecurity Enthusiast</span>
             </h1>
 
             <p class="hero-tagline" id="hero-tagline">
@@ -114,15 +113,17 @@
             </p>
 
             <div class="hero-cta">
-              <a href="#projects" class="btn btn-primary">
+              <a href="#projects" class="btn btn-primary btn-pill magnetic">
                 <span>Explore Projects</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
+                <span class="arrow-disc" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="7" y1="17" x2="17" y2="7" />
+                    <polyline points="7 7 17 7 17 17" />
+                  </svg>
+                </span>
               </a>
-              <a href="#contact" class="btn btn-secondary">Get in Touch</a>
-              <a href="#contact" class="btn btn-ghost" id="hero-resume-link">Resume</a>
+              <a href="#contact" class="btn btn-secondary btn-pill magnetic">Get in Touch</a>
+              <a href="#contact" class="btn btn-ghost btn-pill" id="hero-resume-link">Resume</a>
             </div>
 
             <div class="hero-socials" id="hero-socials" aria-label="Social links"></div>
@@ -147,6 +148,20 @@
               </div>
             </div>
           </aside>
+        </div>
+      </section>
+
+      <!-- Tech Marquee Strip -->
+      <div class="marquee-band" aria-label="Core technologies">
+        <div class="marquee-track" id="tech-marquee"></div>
+      </div>
+
+      <!-- Manifesto / Philosophy Scroll-Word Reveal -->
+      <section class="manifesto-section" id="manifesto" aria-label="Philosophy">
+        <div class="container">
+          <span class="section-eyebrow">00 / Philosophy</span>
+          <p class="manifesto-text" id="manifesto-text"></p>
+          <p class="manifesto-sub" id="manifesto-sub"></p>
         </div>
       </section>
 

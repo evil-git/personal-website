@@ -487,15 +487,132 @@
     update();
   }
 
+  function renderMarquee() {
+    const track = document.getElementById("tech-marquee");
+    if (!track) return;
+    const allItems = (state.skills || []).flatMap((g) => g.items || []);
+    const items = allItems.length ? allItems : ["Python", "React", "Next.js", "Three.js", "Vercel"];
+    const groupHtml = items
+      .map(
+        (item) =>
+          `<span class="marquee-item"><span class="marquee-dot" aria-hidden="true"></span><span>${escapeHtml(
+            item
+          )}</span></span>`
+      )
+      .join("");
+    track.innerHTML = groupHtml + groupHtml;
+  }
+
+  function renderManifesto() {
+    const el = document.getElementById("manifesto-text");
+    const sub = document.getElementById("manifesto-sub");
+    if (!el) return;
+    const quote =
+      state.about?.philosophy ||
+      "I don't just want to learn how technology works. I want to build things with it.";
+    const words = quote.split(/\s+/).filter(Boolean);
+    el.innerHTML = words
+      .map((w) => `<span class="manifesto-word">${escapeHtml(w)}</span>`)
+      .join(" ");
+    if (sub) {
+      sub.textContent = state.about?.vision || "";
+    }
+  }
+
+  function initManifestoScroll() {
+    const section = document.getElementById("manifesto");
+    const words = Array.from(document.querySelectorAll(".manifesto-word"));
+    if (!section || words.length === 0) return;
+
+    if (
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      words.forEach((w) => w.classList.add("filled"));
+      return;
+    }
+
+    const update = () => {
+      const rect = section.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const start = vh * 0.82;
+      const end = vh * 0.22;
+      const progress = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
+      const filledCount = Math.round(progress * words.length);
+      words.forEach((w, idx) => {
+        w.classList.toggle("filled", idx < filledCount);
+      });
+    };
+
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+  }
+
+  function initScrambleRole() {
+    const el = document.querySelector("[data-scramble]");
+    if (!el) return;
+    if (
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const finalText = el.textContent;
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789/|+";
+    let frame = 0;
+    const totalFrames = 26;
+    const interval = setInterval(() => {
+      frame += 1;
+      const revealCount = Math.floor((frame / totalFrames) * finalText.length);
+      el.textContent = finalText
+        .split("")
+        .map((ch, i) => {
+          if (ch === " " || i < revealCount) return ch;
+          return chars[Math.floor(Math.random() * chars.length)];
+        })
+        .join("");
+      if (frame >= totalFrames) {
+        clearInterval(interval);
+        el.textContent = finalText;
+      }
+    }, 28);
+  }
+
+  function initMagneticButtons() {
+    if (
+      window.innerWidth < 1024 ||
+      (window.matchMedia && window.matchMedia("(hover: none)").matches) ||
+      (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    ) {
+      return;
+    }
+    document.querySelectorAll(".magnetic").forEach((btn) => {
+      if (btn.dataset.magBound === "true") return;
+      btn.dataset.magBound = "true";
+      btn.addEventListener("mousemove", (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = (e.clientX - rect.left - rect.width / 2) * 0.22;
+        const y = (e.clientY - rect.top - rect.height / 2) * 0.22;
+        btn.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      });
+      btn.addEventListener("mouseleave", () => {
+        btn.style.transform = "";
+      });
+    });
+  }
+
   function renderAll() {
     renderProfile();
     renderSocials();
+    renderMarquee();
+    renderManifesto();
     renderAbout();
     renderSkills();
     renderProjects();
     renderEditorProjectList();
     observeReveals();
     initCardTilt();
+    initMagneticButtons();
   }
 
   /* ========================================================================
@@ -732,4 +849,6 @@
   renderAll();
   bindEvents();
   initScrollProgress();
+  initManifestoScroll();
+  initScrambleRole();
 })();
