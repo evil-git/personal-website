@@ -159,6 +159,7 @@
 
     const resumeLink = document.getElementById("hero-resume-link");
     const safeResume = safeUrl(p.resumeUrl) || "#contact";
+    resumeLink.hidden = safeResume === "#contact";
     resumeLink.setAttribute("href", safeResume);
     if (safeResume.startsWith("http")) {
       resumeLink.setAttribute("target", "_blank");
@@ -272,6 +273,32 @@
     document.getElementById("skills-grid").innerHTML = html;
   }
 
+  const search = document.getElementById("project-search");
+  const clearFilters = document.getElementById("clear-projects");
+  const walkthroughs = new Map([
+    ["proj-tracepilot", [
+      "Which service caused the slowdown?",
+      "Open TracePilot.html from the repository in a browser. Compare the top suspect with the injected fault. In the bundled experiment, a missing index forced a table scan. TracePilot flagged Catalog DB, and rebuilding the index restored the faster lookup."
+    ]],
+    ["proj-context-war", [
+      "Can one record change a verdict?",
+      "In 01A, the final policy and two records establish eligibility. Choose Test without on R-22. The same Python rules now return insufficient information. Restore the packet to compare the evidence."
+    ]],
+    ["proj-shaadiseat", [
+      "Where can a late guest sit?",
+      "A spare chair may still be unsuitable for a guest who needs accessible seating. Follow a late RSVP in the synthetic guest list and check the revised table assignments against capacity and accessibility requirements."
+    ]]
+  ]);
+
+  function walkthrough(id) {
+    if (!walkthroughs.has(id)) return "";
+    const [question, explanation] = walkthroughs.get(id);
+    return `<details class="walkthrough">
+      <summary>${escapeHtml(question)}</summary>
+      <p>${escapeHtml(explanation)}</p>
+    </details>`;
+  }
+
   function renderProjects() {
     const projects = state.projects || [];
     const categories = ["All", ...new Set(projects.map((p) => p.category).filter(Boolean))];
@@ -285,22 +312,27 @@
           type="button"
           class="filter-btn ${cat === activeCategory ? "active" : ""}"
           data-category="${escapeHtml(cat)}"
-          role="tab"
-          aria-selected="${cat === activeCategory ? "true" : "false"}"
+          aria-pressed="${cat === activeCategory ? "true" : "false"}"
         >
           ${escapeHtml(cat)}
         </button>`
       )
       .join("");
 
-    const filtered =
-      activeCategory === "All"
-        ? projects
-        : projects.filter((p) => p.category === activeCategory);
+    const query = search.value.trim().toLowerCase();
+    const terms = query.split(/\s+/);
+    const filtered = projects.filter((project) => {
+      if (activeCategory !== "All" && project.category !== activeCategory) return false;
+      const fields = [project.title, project.category, project.description, project.year, ...(project.tech || [])];
+      const text = fields.join(" ").toLowerCase();
+      return terms.every((term) => text.includes(term));
+    });
+    clearFilters.hidden = !query && activeCategory === "All";
+    document.getElementById("project-count").textContent = `${filtered.length} of ${projects.length} projects`;
 
     const grid = document.getElementById("projects-grid");
     if (filtered.length === 0) {
-      grid.innerHTML = `<p style="color: var(--text-secondary);">No projects in this category yet. Click <strong>Add Project</strong> to upload one.</p>`;
+      grid.innerHTML = `<p style="color: var(--text-secondary);">No matches. Try another keyword or clear the filters.</p>`;
       return;
     }
 
@@ -325,6 +357,7 @@
                 .map((t) => `<span class="tech-pill">${escapeHtml(t)}</span>`)
                 .join("")}
             </div>
+            ${walkthrough(proj.id)}
             <div class="project-links ${linkCount === 1 ? "single-link" : ""}">
               ${
                 githubHref
@@ -670,14 +703,27 @@
       });
     });
 
+    function refreshResults() {
+      renderProjects();
+      // Show matches immediately while typing, without replaying the entrance animation.
+      document.querySelectorAll(".project-card").forEach((card) => card.classList.add("is-visible"));
+      initCardTilt();
+    }
+    search.addEventListener("input", refreshResults);
+    clearFilters.addEventListener("click", () => {
+      activeCategory = "All";
+      search.value = "";
+      refreshResults();
+      search.focus();
+    });
+
     // Project category filtering
     document.getElementById("project-filters").addEventListener("click", (e) => {
       const btn = e.target.closest(".filter-btn");
       if (!btn) return;
       activeCategory = btn.dataset.category || "All";
-      renderProjects();
-      observeReveals();
-      initCardTilt();
+      refreshResults();
+      document.querySelector('#project-filters [aria-pressed="true"]').focus({ preventScroll: true });
     });
 
     // Copy email
@@ -757,6 +803,8 @@
         accent: ACCENTS[state.projects.length % ACCENTS.length],
       });
 
+      activeCategory = "All";
+      search.value = "";
       saveState();
       renderAll();
       form.reset();

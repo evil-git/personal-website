@@ -123,7 +123,7 @@
                 </span>
               </a>
               <a href="#contact" class="btn btn-secondary btn-pill magnetic">Get in Touch</a>
-              <a href="#contact" class="btn btn-ghost btn-pill" id="hero-resume-link">Resume</a>
+              <a href="#contact" class="btn btn-ghost btn-pill" id="hero-resume-link" hidden>Resume</a>
             </div>
 
             <div class="hero-socials" id="hero-socials" aria-label="Social links"></div>
@@ -206,7 +206,13 @@
             </div>
 
             <div class="projects-controls">
-              <div class="filter-bar" id="project-filters" role="tablist" aria-label="Filter projects by category"></div>
+              <div class="search-row">
+                <input type="search" id="project-search" aria-label="Search projects and technologies"
+                  placeholder="Search by project, skill or tool" aria-controls="projects-grid" />
+                <span role="status" id="project-count"></span>
+                <button type="button" id="clear-projects" class="btn btn-secondary btn-sm" hidden>Clear filters</button>
+              </div>
+              <div class="filter-bar" id="project-filters" role="group" aria-label="Filter projects by category"></div>
               <button type="button" class="btn btn-secondary btn-sm" id="add-project-inline-btn" hidden>
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <line x1="12" y1="5" x2="12" y2="19" />
@@ -218,6 +224,14 @@
           </div>
 
           <div class="projects-grid" id="projects-grid"></div>
+          <aside class="participation" aria-labelledby="events-title">
+            <h3 id="events-title">Hackathon participation</h3>
+            <ul>
+              <li>AWS Winter Hacks <span>ShaadiSeat</span></li>
+              <li>Klymb Vibe Coding <span>Context War</span></li>
+              <li>Gemini for Bharat <span>Participant</span></li>
+            </ul>
+          </aside>
         </div>
       </section>
 
