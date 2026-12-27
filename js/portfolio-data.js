@@ -76,6 +76,108 @@ window.PORTFOLIO_DATA = {
 
   projects: [
     {
+      "id": "proj-tracepilot",
+      "title": "TracePilot",
+      "category": "AI & Backend",
+      "year": "2026",
+      "featured": true,
+      "description": "An explainable service-latency diagnosis demo that ranks likely bottlenecks, compares predictions with injected faults, and includes a measured SQLite index recovery experiment.",
+      "tech": [
+        "Python",
+        "Machine Learning",
+        "SQLite",
+        "JavaScript"
+      ],
+      "githubUrl": "https://github.com/evil-git/TracePilot",
+      "liveUrl": "https://tracepilot-seven.vercel.app",
+      "accent": "linear-gradient(135deg, #2563eb 0%, #14b8a6 100%)"
+    },
+    {
+      "id": "proj-renewalwatch",
+      "title": "RenewalWatch",
+      "category": "Web & Backend",
+      "year": "2026",
+      "featured": true,
+      "description": "A subscription tracker for renewal dates, notice periods and spending forecasts, with guest mode, private account lists, cross-device sync and calendar export.",
+      "tech": [
+        "JavaScript",
+        "Supabase",
+        "HTML / CSS",
+        "Vercel"
+      ],
+      "githubUrl": "https://github.com/evil-git/renewalwatch",
+      "liveUrl": "https://renewalwatch-sigma.vercel.app",
+      "accent": "linear-gradient(135deg, #0891b2 0%, #34d399 100%)"
+    },
+    {
+      "id": "proj-fixonce",
+      "title": "FixOnce",
+      "category": "AI & Backend",
+      "year": "2026",
+      "featured": true,
+      "description": "A hostel maintenance prototype that suggests duplicate complaint matches, lets a warden confirm the repair, and shares the repair timeline through tracking codes.",
+      "tech": [
+        "Python",
+        "SQLite",
+        "Text Similarity",
+        "JavaScript"
+      ],
+      "githubUrl": "https://github.com/evil-git/fixonce",
+      "liveUrl": "https://fixonce-hostel-desk.vercel.app",
+      "accent": "linear-gradient(135deg, #ea580c 0%, #f59e0b 100%)"
+    },
+    {
+      "id": "proj-context-war",
+      "title": "Context War · Evidence Desk",
+      "category": "AI & Backend",
+      "year": "2026",
+      "featured": true,
+      "description": "A Klymb hackathon prototype for resolving conflicting placement records and selecting compact supporting evidence. Includes an interactive document inspector and a deterministic Python decision API.",
+      "tech": [
+        "Python",
+        "Rule-based Reasoning",
+        "REST API",
+        "JavaScript"
+      ],
+      "githubUrl": "https://github.com/evil-git/context-war",
+      "liveUrl": "https://context-war-green.vercel.app",
+      "accent": "linear-gradient(135deg, #7c3aed 0%, #2563eb 100%)"
+    },
+    {
+      "id": "proj-shaadiseat",
+      "title": "ShaadiSeat",
+      "category": "Web & Backend",
+      "year": "2026",
+      "featured": true,
+      "description": "An AWS Winter Hacks seating-planner prototype that repairs seating after late RSVPs while respecting accessibility and table constraints. Demo uses synthetic guest data.",
+      "tech": [
+        "Python",
+        "AWS Lambda Powertools",
+        "AWS SAM",
+        "JavaScript"
+      ],
+      "githubUrl": "https://github.com/evil-git/shaadiseat",
+      "liveUrl": "https://shaadiseat.vercel.app",
+      "accent": "linear-gradient(135deg, #be185d 0%, #f59e0b 100%)"
+    },
+    {
+      "id": "proj-type-garden",
+      "title": "Type Garden",
+      "category": "Web & 3D",
+      "year": "2026",
+      "featured": false,
+      "description": "A creative-coding playground for animated floral typography with customizable visual effects, image export, and supported browser recording formats.",
+      "tech": [
+        "JavaScript",
+        "Canvas",
+        "SVG",
+        "HTML / CSS"
+      ],
+      "githubUrl": "https://github.com/evil-git/beautiful-text",
+      "liveUrl": "https://my-type-garden.vercel.app",
+      "accent": "linear-gradient(135deg, #be185d 0%, #8b5cf6 100%)"
+    },
+    {
       id: "proj-handwriting",
       title: "Handwritten Assignment Maker & PDF Generator",
       category: "Web & Image Processing",
